@@ -80,7 +80,15 @@ Experimental macOS packages (self-contained `.app` bundles in `.dmg` images, no 
 
 - `PayBeat-<version>-macos-osx-arm64.dmg` — Apple Silicon
 
-The macOS app is not notarized, so Gatekeeper blocks it on first launch. Open the `.dmg`, drag `PayBeat.app` to Applications, then either right-click `PayBeat.app` and choose **Open**, or clear the quarantine flag once:
+On macOS you can install with [Homebrew](https://brew.sh) (Apple Silicon):
+
+```bash
+brew install --cask coldhighsun/tap/paybeat
+```
+
+The app is not notarized, so the cask removes the macOS quarantine flag (bypassing Gatekeeper's check) after installing — you are trusting this tap and the release assets; no extra steps are needed. Update with `brew upgrade --cask paybeat`.
+
+Or install manually. The macOS app is not notarized, so Gatekeeper blocks it on first launch. Open the `.dmg`, drag `PayBeat.app` to Applications, then either right-click `PayBeat.app` and choose **Open**, or clear the quarantine flag once:
 
 ```bash
 xattr -cr PayBeat.app

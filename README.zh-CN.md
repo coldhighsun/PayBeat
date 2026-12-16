@@ -81,7 +81,15 @@ PayBeat 基于 [Avalonia](https://avaloniaui.net/) 构建，代码本身是跨�
 
 - `PayBeat-<version>-macos-osx-arm64.dmg` — Apple 芯片
 
-macOS 版未经过公证，首次打开会被 Gatekeeper 拦截。打开 `.dmg` 并将 `PayBeat.app` 拖入“应用程序”后，可右键点击 `PayBeat.app` 选择“打开”，或执行一次以下命令清除隔离标记：
+macOS 上可通过 [Homebrew](https://brew.sh) 安装（仅 Apple 芯片）：
+
+```bash
+brew install --cask coldhighsun/tap/paybeat
+```
+
+由于应用未经过公证，cask 安装后会清除 macOS 隔离标记（即跳过 Gatekeeper 校验），请确认信任该 tap 与发布包；无需额外操作。升级使用 `brew upgrade --cask paybeat`。
+
+也可手动安装。macOS 版未经过公证，首次打开会被 Gatekeeper 拦截。打开 `.dmg` 并将 `PayBeat.app` 拖入“应用程序”后，可右键点击 `PayBeat.app` 选择“打开”，或执行一次以下命令清除隔离标记：
 
 ```bash
 xattr -cr PayBeat.app

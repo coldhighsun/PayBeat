@@ -139,3 +139,95 @@ jobs:
             macos-packages/*.dmg
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
+
+  # Updates the Homebrew cask in coldhighsun/homebrew-tap. Pre-releases are skipped, like the in-app updater does.
+  # HOMEBREW_TAP_TOKEN is a PAT with write access to contents of the tap repository.
+  homebrew:
+    needs: [release]
+    if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
+    runs-on: ubuntu-latest
+    # The release is already published at this point; a tap problem (missing token, ...) must not turn the run red.
+    continue-on-error: true
+
+    steps:
+      # Re-running an old tag must not roll the cask back: only the latest stable release may update it.
+      - name: Check this is the latest release
+        id: latest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)
+          if [ "$latest" = "$GITHUB_REF_NAME" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::$GITHUB_REF_NAME is not the latest release ($latest); leaving the cask alone"
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.latest.outputs.current == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: macos-*
+          path: macos-packages
+          merge-multiple: true
+
+      - if: steps.latest.outputs.current == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: coldhighsun/homebrew-tap
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: tap
+
+      - name: Write cask
+        if: steps.latest.outputs.current == 'true'
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          sha=$(sha256sum "macos-packages/PayBeat-${GITHUB_REF_NAME}-macos-osx-arm64.dmg" | cut -d' ' -f1)
+          mkdir -p tap/Casks
+          cat > tap/Casks/paybeat.rb <<EOF
+          cask "paybeat" do
+            version "${version}"
+            sha256 "${sha}"
+
+            url "https://github.com/coldhighsun/PayBeat/releases/download/v#{version}/PayBeat-v#{version}-macos-osx-arm64.dmg"
+            name "PayBeat"
+            desc "Real-time salary progress floating widget"
+            homepage "https://github.com/coldhighsun/PayBeat"
+
+            livecheck do
+              url :url
+              strategy :github_latest
+            end
+
+            depends_on arch: :arm64
+            depends_on macos: ">= :sonoma"
+
+            app "PayBeat.app"
+
+            # The app is only signed ad hoc, so drop the quarantine flag that would make Gatekeeper block it.
+            postflight do
+              system_command "/usr/bin/xattr",
+                             args: ["-dr", "com.apple.quarantine", "#{appdir}/PayBeat.app"]
+            end
+
+            zap trash: "~/Library/Application Support/PayBeat"
+          end
+          EOF
+
+      - name: Commit and push
+        if: steps.latest.outputs.current == 'true'
+        shell: bash
+        working-directory: tap
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Cask is already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/paybeat.rb
+          git commit -m "paybeat ${GITHUB_REF_NAME#v}"
+          git pull --rebase
+          git push
