@@ -1,13 +1,13 @@
-using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using PayBeat.App.Platform;
 
 namespace PayBeat.App.Services;
 
 /// <summary>
 /// Swaps the active string resources at runtime to implement UI localization.
-/// Supported languages: <c>"en"</c>, <c>"zh-CN"</c>, and <c>"auto"</c> (resolves from OS UI culture).
+/// Supported languages: <c>"en"</c>, <c>"zh-CN"</c>, and <c>"auto"</c> (resolves from the OS UI language).
 /// </summary>
 public static class LocalizationService
 {
@@ -54,7 +54,7 @@ public static class LocalizationService
             : key;
 
     /// <summary>
-    /// Resolves <c>"auto"</c> to a concrete language code using the OS UI culture.
+    /// Resolves <c>"auto"</c> to a concrete language code using the OS UI language.
     /// </summary>
     /// <param name="language">Language code or <c>"auto"</c>.</param>
     /// <returns>A concrete language code.</returns>
@@ -65,7 +65,6 @@ public static class LocalizationService
             return language;
         }
 
-        var name = CultureInfo.CurrentUICulture.Name;
-        return name.StartsWith("zh", StringComparison.OrdinalIgnoreCase) ? "zh-CN" : "en";
+        return SystemLanguage.Current().StartsWith("zh", StringComparison.OrdinalIgnoreCase) ? "zh-CN" : "en";
     }
 }
