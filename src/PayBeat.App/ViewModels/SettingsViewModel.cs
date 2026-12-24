@@ -21,7 +21,7 @@ public record ThemeOption(string Code, string Name);
 /// View model for the settings window. Validates and saves user preferences,
 /// then calls <see cref="ISettingsApplier.ReloadSettings"/> to apply changes immediately.
 /// </summary>
-public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
+public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo, IDisposable
 {
     /// <summary>
     /// Receives a reload request after the settings were saved.
@@ -50,6 +50,11 @@ public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
     private bool _alwaysOnTop;
     private bool _autoHideAtEdge;
     private bool _showAmountInMenuBar;
+
+    /// <summary>
+    /// The menu bar option as last seen on disk, to tell a change made elsewhere from an unsaved edit here.
+    /// </summary>
+    private bool _savedShowAmountInMenuBar;
     private string _currencyText;
     private string _dailySalaryText;
     private DisplayMode _displayMode;
@@ -98,6 +103,7 @@ public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
         _alwaysOnTop = s.AlwaysOnTop;
         _autoHideAtEdge = s.AutoHideAtEdge;
         _showAmountInMenuBar = s.ShowAmountInMenuBar;
+        _savedShowAmountInMenuBar = s.ShowAmountInMenuBar;
         _opacity = s.Opacity;
         _refreshInterval = s.RefreshInterval;
         _language = s.Language;
@@ -130,6 +136,21 @@ public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
 
         SaveCommand = new RelayCommand(Save, CanSave);
         CancelCommand = new RelayCommand(CloseWindow);
+
+        // The tray menu can change an option while this window is open.
+        if (_applier is INotifyPropertyChanged source)
+        {
+            source.PropertyChanged += OnAppliedSettingsChanged;
+        }
+    }
+
+    /// <inheritdoc/>
+    public void Dispose()
+    {
+        if (_applier is INotifyPropertyChanged source)
+        {
+            source.PropertyChanged -= OnAppliedSettingsChanged;
+        }
     }
 
     /// <inheritdoc/>
@@ -525,6 +546,24 @@ public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
         ErrorsChanged?.Invoke(this, new DataErrorsChangedEventArgs(nameof(DailySalaryText)));
         ErrorsChanged?.Invoke(this, new DataErrorsChangedEventArgs(nameof(EndOfDayReminderMinutesText)));
         ErrorsChanged?.Invoke(this, new DataErrorsChangedEventArgs(nameof(MilestoneAmountText)));
+    }
+
+    /// <summary>
+    /// Takes over the menu bar option when it was changed from the tray menu, so saving does not undo it.
+    /// </summary>
+    private void OnAppliedSettingsChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(MainViewModel.ShowAmountInMenuBar))
+        {
+            return;
+        }
+
+        var saved = _service.Load().ShowAmountInMenuBar;
+        if (saved != _savedShowAmountInMenuBar)
+        {
+            _savedShowAmountInMenuBar = saved;
+            ShowAmountInMenuBar = saved;
+        }
     }
 
     private void Save()

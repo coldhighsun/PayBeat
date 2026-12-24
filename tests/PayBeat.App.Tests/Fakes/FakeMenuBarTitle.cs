@@ -16,7 +16,10 @@ public sealed class FakeMenuBarTitle : IMenuBarTitle
     }
 
     /// <inheritdoc/>
-    public bool IsSupported => true;
+    public bool IsSupported
+    {
+        get; init;
+    } = true;
 
     /// <inheritdoc/>
     public void SetTitle(string? title) => Title = title;

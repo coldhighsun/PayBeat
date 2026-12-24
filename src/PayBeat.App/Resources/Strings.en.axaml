@@ -3,6 +3,7 @@
 
     <!-- Context menu -->
     <x:String x:Key="Menu.DisplayMode">Display Mode</x:String>
+    <x:String x:Key="Menu.ShowAmountInMenuBar">Show amount in menu bar</x:String>
     <x:String x:Key="Menu.Normal">Normal</x:String>
     <x:String x:Key="Menu.Mini">Mini</x:String>
     <x:String x:Key="Menu.None">None</x:String>
