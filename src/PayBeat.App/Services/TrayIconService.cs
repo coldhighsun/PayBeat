@@ -8,7 +8,7 @@ using PayBeat.App.ViewModels;
 namespace PayBeat.App.Services;
 
 /// <summary>
-/// Manages the tray icon and its context menu (display modes, settings, about and exit).
+/// Manages the tray icon and its context menu (display modes, menu bar amount, settings, about and exit).
 /// Notifications are shown by <see cref="ToastService"/>, not by the tray icon.
 /// </summary>
 public sealed class TrayIconService : IDisposable
@@ -17,6 +17,11 @@ public sealed class TrayIconService : IDisposable
     /// Location of the tray icon image.
     /// </summary>
     private const string IconUri = "avares://PayBeat/Resources/Icons/PayBeat.ico";
+
+    /// <summary>
+    /// Menu item that shows or hides the amount next to the icon; only in the menu where that is supported.
+    /// </summary>
+    private readonly NativeMenuItem _amountMenuItem;
 
     /// <summary>
     /// Menu item that switches to flex mode.
@@ -88,6 +93,7 @@ public sealed class TrayIconService : IDisposable
         {
             Menu = [_flexMenuItem, _normalMenuItem, _miniMenuItem, _noneMenuItem],
         };
+        _amountMenuItem = CreateCheckItem("Menu.ShowAmountInMenuBar", _viewModel.ToggleAmountInMenuBarCommand);
         var separator1 = new NativeMenuItemSeparator();
         var settingsMenuItem = CreateItem("Menu.Settings", _viewModel.OpenSettingsCommand);
         var aboutMenuItem = CreateItem("Menu.About", _viewModel.OpenAboutCommand);
@@ -102,6 +108,11 @@ public sealed class TrayIconService : IDisposable
             separator2,
             CreateItem("Menu.Exit", _viewModel.ExitCommand),
         ];
+        if (_menuBarTitle.IsSupported)
+        {
+            _fullMenu.Items.Insert(1, _amountMenuItem);
+        }
+
         _exitOnlyMenu = [CreateItem("Menu.Exit", _viewModel.ExitCommand)];
 
         _trayIcon = new TrayIcon
@@ -122,6 +133,7 @@ public sealed class TrayIconService : IDisposable
         TrayIcon.SetIcons(Application.Current!, [_trayIcon]);
 
         UpdateDisplayModeChecks();
+        UpdateAmountCheck();
         UpdateMenuBarTitle();
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
     }
@@ -154,8 +166,8 @@ public sealed class TrayIconService : IDisposable
         new(LocalizationService.Get(resourceKey)) { Command = command };
 
     /// <summary>
-    /// Creates a checkable menu item bound to <paramref name="command"/>. The check mark is driven
-    /// by <see cref="UpdateDisplayModeChecks"/>, so a click never toggles it on its own.
+    /// Creates a checkable menu item bound to <paramref name="command"/>. The check mark follows
+    /// the view model (see the <c>Update...Check</c> methods), so a click never toggles it on its own.
     /// </summary>
     private static NativeMenuItem CreateCheckItem(string resourceKey, ICommand command) =>
         new(LocalizationService.Get(resourceKey))
@@ -176,6 +188,7 @@ public sealed class TrayIconService : IDisposable
         }
         else if (e.PropertyName == nameof(MainViewModel.ShowAmountInMenuBar))
         {
+            UpdateAmountCheck();
             UpdateMenuBarTitle();
         }
         else if (e.PropertyName == nameof(MainViewModel.DisplayMode))
@@ -192,6 +205,11 @@ public sealed class TrayIconService : IDisposable
         var text = _viewModel.EarnedFormatted;
         return text.Length > 63 ? text[..63] : text;
     }
+
+    /// <summary>
+    /// Updates the check mark of the menu bar amount item from the view model.
+    /// </summary>
+    private void UpdateAmountCheck() => _amountMenuItem.IsChecked = _viewModel.ShowAmountInMenuBar;
 
     /// <summary>
     /// Shows the live earnings next to the tray icon, or clears them when turned off or hidden.

@@ -1,3 +1,5 @@
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using AwesomeAssertions;
 using PayBeat.App.Models;
@@ -80,6 +82,83 @@ public sealed class TrayIconServiceTests : IDisposable
         vm.ReloadSettings();
 
         _title.Title.Should().BeNull();
+    }
+
+    [AvaloniaFact]
+    public void AmountMenuItem_Click_TogglesTitleCheckMarkAndSetting()
+    {
+        var settings = CreateSettings(new SalarySettings());
+        using var vm = new MainViewModel(settings, new FakeWindowService());
+        using var tray = new TrayIconService(vm, () => { }, _title);
+        var item = TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items
+            .OfType<NativeMenuItem>()
+            .Single(i => i.Command == vm.ToggleAmountInMenuBarCommand);
+
+        item.IsChecked.Should().BeTrue();
+        item.Command!.Execute(null);
+
+        item.IsChecked.Should().BeFalse();
+        _title.Title.Should().BeNull();
+        settings.Load().ShowAmountInMenuBar.Should().BeFalse();
+
+        item.Command.Execute(null);
+
+        item.IsChecked.Should().BeTrue();
+        _title.Title.Should().Be(vm.EarnedFormatted);
+    }
+
+    [AvaloniaFact]
+    public void AmountMenuItem_UnsupportedPlatform_IsNotInTheMenu()
+    {
+        using var vm = CreateViewModel(new SalarySettings());
+        using var tray = new TrayIconService(vm, () => { }, new FakeMenuBarTitle { IsSupported = false });
+
+        TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items
+            .OfType<NativeMenuItem>()
+            .Should().NotContain(i => i.Command == vm.ToggleAmountInMenuBarCommand);
+    }
+
+    [AvaloniaFact]
+    public void AmountToggle_WhileSettingsOpen_SurvivesSave()
+    {
+        var settings = CreateSettings(new SalarySettings());
+        using var vm = new MainViewModel(settings, new FakeWindowService());
+        using var settingsVm = new SettingsViewModel(settings, vm, new FakeStartupService(), new FakeWindowService(), new FakeAppearanceService());
+
+        vm.ToggleAmountInMenuBarCommand.Execute(null);
+        settingsVm.ShowAmountInMenuBar.Should().BeFalse();
+        settingsVm.SaveCommand.Execute(null);
+
+        settings.Load().ShowAmountInMenuBar.Should().BeFalse();
+    }
+
+    [AvaloniaFact]
+    public void UnsavedCheckBoxEdit_SurvivesReloadFromTheMenu()
+    {
+        var settings = CreateSettings(new SalarySettings());
+        using var vm = new MainViewModel(settings, new FakeWindowService());
+        using var settingsVm = new SettingsViewModel(settings, vm, new FakeStartupService(), new FakeWindowService(), new FakeAppearanceService());
+        settingsVm.ShowAmountInMenuBar = false;
+
+        vm.SetMiniModeCommand.Execute(null);
+
+        settingsVm.ShowAmountInMenuBar.Should().BeFalse();
+    }
+
+    [AvaloniaFact]
+    public void AmountToggle_SaveFails_LeavesTheTitle()
+    {
+        var settings = CreateSettings(new SalarySettings());
+        using var vm = new MainViewModel(settings, new FakeWindowService());
+        using var tray = new TrayIconService(vm, () => { }, _title);
+        var path = Path.Combine(_dir, "settings.json");
+        File.Delete(path);
+        Directory.CreateDirectory(path);
+
+        vm.ToggleAmountInMenuBarCommand.Execute(null);
+
+        vm.ShowAmountInMenuBar.Should().BeTrue();
+        _title.Title.Should().Be(vm.EarnedFormatted);
     }
 
     private MainViewModel CreateViewModel(SalarySettings seed) =>

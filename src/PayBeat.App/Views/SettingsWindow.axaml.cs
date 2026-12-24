@@ -65,6 +65,7 @@ public partial class SettingsWindow : Window
         HotkeyBox.AddHandler(KeyDownEvent, HotkeyBox_KeyDown, RoutingStrategies.Tunnel);
         HotkeyBox.GotFocus += HotkeyBox_GotFocus;
         HotkeyBox.LostFocus += HotkeyBox_LostFocus;
+        Closed += (_, _) => (DataContext as IDisposable)?.Dispose();
 
         Opened += (_, _) =>
         {

@@ -49,6 +49,7 @@ public class MainViewModel : ViewModelBase, ISettingsApplier, IDisposable
         SetMiniModeCommand = new RelayCommand(() => SetDisplayMode(DisplayMode.Mini));
         SetNoneModeCommand = new RelayCommand(() => SetDisplayMode(DisplayMode.None));
         SetFlexModeCommand = new RelayCommand(() => SetDisplayMode(DisplayMode.Flex));
+        ToggleAmountInMenuBarCommand = new RelayCommand(ToggleAmountInMenuBar);
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(_settings.RefreshInterval) };
         _timer.Tick += (_, _) => Refresh();
@@ -75,6 +76,12 @@ public class MainViewModel : ViewModelBase, ISettingsApplier, IDisposable
 
     /// <summary>Whether the earnings are shown next to the menu bar icon.</summary>
     public bool ShowAmountInMenuBar => _settings.ShowAmountInMenuBar;
+
+    /// <summary>Shows or hides the earnings next to the menu bar icon and saves the change.</summary>
+    public ICommand ToggleAmountInMenuBarCommand
+    {
+        get;
+    }
 
     /// <summary>Currency symbol shown before the earnings amount.</summary>
     public string Currency => _settings.Currency;
@@ -376,6 +383,25 @@ public class MainViewModel : ViewModelBase, ISettingsApplier, IDisposable
             Refresh();
         };
         _wakeTimer.Start();
+    }
+
+    private void ToggleAmountInMenuBar()
+    {
+        // Only this flag changes, so a full reload, which would also re-arm the reminders, is not needed.
+        var show = !_settings.ShowAmountInMenuBar;
+        if (!_settingsService.Update(settings => settings with
+        {
+            ShowAmountInMenuBar = show
+        }))
+        {
+            return;
+        }
+
+        _settings = _settings with
+        {
+            ShowAmountInMenuBar = show
+        };
+        OnPropertyChanged(nameof(ShowAmountInMenuBar));
     }
 
     private void SetDisplayMode(DisplayMode mode)

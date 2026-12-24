@@ -3,6 +3,7 @@
 
     <!-- Context menu -->
     <x:String x:Key="Menu.DisplayMode">显示模式</x:String>
+    <x:String x:Key="Menu.ShowAmountInMenuBar">菜单栏显示金额</x:String>
     <x:String x:Key="Menu.Normal">标准</x:String>
     <x:String x:Key="Menu.Mini">迷你</x:String>
     <x:String x:Key="Menu.None">无</x:String>
