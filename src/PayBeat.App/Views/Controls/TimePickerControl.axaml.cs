@@ -1,8 +1,10 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using PayBeat.App.Services;
 
 namespace PayBeat.App.Views.Controls;
 
@@ -18,6 +20,12 @@ public partial class TimePickerControl : UserControl
     /// </summary>
     public static readonly StyledProperty<TimeOnly> SelectedTimeProperty =
         AvaloniaProperty.Register<TimePickerControl, TimeOnly>(nameof(SelectedTime), TimeOnly.MinValue, defaultBindingMode: BindingMode.TwoWay);
+
+    /// <summary>
+    /// Identifies the <see cref="Label"/> styled property.
+    /// </summary>
+    public static readonly StyledProperty<string?> LabelProperty =
+        AvaloniaProperty.Register<TimePickerControl, string?>(nameof(Label));
 
     /// <summary>
     /// Whether the control itself is writing <see cref="SelectedTime"/>, so the change callback does not rewrite the boxes.
@@ -52,6 +60,16 @@ public partial class TimePickerControl : UserControl
         set => SetValue(SelectedTimeProperty, value);
     }
 
+    /// <summary>
+    /// Gets or sets what this picker sets, such as "Work start". It prefixes the screen reader names of the
+    /// boxes and buttons, so that several pickers in one window can be told apart.
+    /// </summary>
+    public string? Label
+    {
+        get => GetValue(LabelProperty);
+        set => SetValue(LabelProperty, value);
+    }
+
     /// <inheritdoc/>
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
@@ -60,6 +78,32 @@ public partial class TimePickerControl : UserControl
         if (change.Property == SelectedTimeProperty && !_isUpdating && change.NewValue is TimeOnly time)
         {
             UpdateBoxes(time);
+        }
+
+        if (change.Property == LabelProperty)
+        {
+            UpdateAutomationNames();
+        }
+    }
+
+    /// <summary>
+    /// Names each box and button after <see cref="Label"/> and its own function.
+    /// </summary>
+    private void UpdateAutomationNames()
+    {
+        (Control Control, string Key)[] parts =
+        [
+            (HourBox, "Automation.Hour"),
+            (MinuteBox, "Automation.Minute"),
+            (HourUp, "Automation.HourUp"),
+            (HourDown, "Automation.HourDown"),
+            (MinuteUp, "Automation.MinuteUp"),
+            (MinuteDown, "Automation.MinuteDown"),
+        ];
+
+        foreach (var (control, key) in parts)
+        {
+            AutomationProperties.SetName(control, $"{Label}, {LocalizationService.Get(key)}");
         }
     }
 

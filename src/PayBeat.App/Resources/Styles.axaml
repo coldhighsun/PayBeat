@@ -122,7 +122,7 @@
         <Setter Property="BorderThickness" Value="0"/>
     </Style>
     <Style Selector="TextBox.digit:disabled">
-        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextControlForegroundDisabled}"/>
     </Style>
 
     <!-- ComboBox -->

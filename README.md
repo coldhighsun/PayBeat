@@ -145,7 +145,7 @@ Output goes to `artifacts/bin/PayBeat.App/release/`. CI tags produce a `PayBeat-
 | Currency symbol | ¥ | Prefix shown before the amount |
 | Display mode | Normal | Initial widget size (None / Normal / Mini / Flex) |
 | Refresh interval | 1 s | UI update frequency (1–60 seconds) |
-| Opacity | 0.8 | Window opacity when the mouse is not hovering (0.1–1.0) |
+| Opacity | 0.8 | Widget background opacity when the mouse is not hovering (0.1–1.0); text stays opaque |
 | Theme | Auto | UI color theme (Auto / Light / Dark); Auto follows the OS appearance setting |
 | Global hotkey | Ctrl+Alt+X | Toggle visibility of all windows |
 | Run at startup | Off | Launch automatically at login (Windows only) |

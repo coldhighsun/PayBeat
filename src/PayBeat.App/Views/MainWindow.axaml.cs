@@ -121,6 +121,22 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
+    /// Identifies the <see cref="BackgroundOpacity"/> styled property.
+    /// </summary>
+    public static readonly StyledProperty<double> BackgroundOpacityProperty =
+        AvaloniaProperty.Register<MainWindow, double>(nameof(BackgroundOpacity), 1.0);
+
+    /// <summary>
+    /// Gets or sets the opacity of the widget's background. Text and progress bars stay fully opaque, so the
+    /// opacity setting never lowers their contrast against the background.
+    /// </summary>
+    public double BackgroundOpacity
+    {
+        get => GetValue(BackgroundOpacityProperty);
+        set => SetValue(BackgroundOpacityProperty, value);
+    }
+
+    /// <summary>
     /// Initializes the window and wires up pointer, keyboard and data-context event handlers.
     /// </summary>
     /// <param name="topmostEnforcer">Platform helper that keeps the window above others.</param>
@@ -135,7 +151,7 @@ public partial class MainWindow : Window
         _autoHideTimer.Tick += (_, _) => OnAutoHideTick();
         PointerEntered += (_, _) =>
         {
-            Opacity = 1.0;
+            BackgroundOpacity = 1.0;
             Expand();
         };
         PointerExited += (_, _) => RestoreOpacity();
@@ -566,9 +582,9 @@ public partial class MainWindow : Window
             Duration = duration,
             Children =
             {
-                new KeyFrame { Cue = new Cue(0d), Setters = { new Setter(OpacityProperty, Opacity) } },
+                new KeyFrame { Cue = new Cue(0d), Setters = { new Setter(OpacityProperty, 1.0) } },
                 new KeyFrame { Cue = new Cue(0.5d), Setters = { new Setter(OpacityProperty, 0.6) } },
-                new KeyFrame { Cue = new Cue(1d), Setters = { new Setter(OpacityProperty, Opacity) } },
+                new KeyFrame { Cue = new Cue(1d), Setters = { new Setter(OpacityProperty, 1.0) } },
             },
         };
 
@@ -576,12 +592,11 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Runs the attention animations and restores the idle opacity afterwards.
+    /// Runs the attention animations.
     /// </summary>
     private async Task RunAttentionAsync(Animation scaleAnimation, Animation opacityAnimation)
     {
         await Task.WhenAll(scaleAnimation.RunAsync((ScaleTransform)RootHost.RenderTransform!), opacityAnimation.RunAsync(this));
-        RestoreOpacity();
     }
 
     /// <summary>
@@ -797,14 +812,14 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Sets the window opacity to the configured idle value.
+    /// Sets the background opacity to the configured idle value.
     /// </summary>
     private void RestoreOpacity(MainViewModel? vm = null)
     {
         vm ??= DataContext as MainViewModel;
         if (vm != null)
         {
-            Opacity = vm.Opacity;
+            BackgroundOpacity = vm.Opacity;
         }
     }
 }

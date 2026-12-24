@@ -7,14 +7,17 @@
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         </Style>
         <Style Selector="TextBlock.colon:disabled">
-            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextControlForegroundDisabled}"/>
         </Style>
         <Style Selector="TextBox.digit">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         </Style>
+        <Style Selector="TextBox.digit:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource TextControlForegroundDisabled}"/>
+        </Style>
         <Style Selector="Button.step">
             <Setter Property="Width" Value="24"/>
-            <Setter Property="Height" Value="18"/>
+            <Setter Property="Height" Value="20"/>
             <Setter Property="Padding" Value="0"/>
             <Setter Property="FontSize" Value="9"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -36,15 +39,18 @@
 
             <!-- Hour -->
             <StackPanel>
-                <Button x:Name="HourUp" Classes="step" Content="▲" Click="HourUp_Click"/>
+                <Button x:Name="HourUp" Classes="step" Content="▲" Click="HourUp_Click"
+                        AutomationProperties.Name="{DynamicResource Automation.HourUp}"/>
                 <TextBox x:Name="HourBox"
+                         AutomationProperties.Name="{DynamicResource Automation.Hour}"
                          Classes="digit"
                          Width="24" Height="22"
                          TextAlignment="Center"
                          VerticalContentAlignment="Center"
                          FontSize="13"
                          MaxLength="2"/>
-                <Button x:Name="HourDown" Classes="step" Content="▼" Click="HourDown_Click"/>
+                <Button x:Name="HourDown" Classes="step" Content="▼" Click="HourDown_Click"
+                        AutomationProperties.Name="{DynamicResource Automation.HourDown}"/>
             </StackPanel>
 
             <TextBlock Text=":" FontSize="14" FontWeight="Bold"
@@ -53,15 +59,18 @@
 
             <!-- Minute -->
             <StackPanel>
-                <Button x:Name="MinuteUp" Classes="step" Content="▲" Click="MinuteUp_Click"/>
+                <Button x:Name="MinuteUp" Classes="step" Content="▲" Click="MinuteUp_Click"
+                        AutomationProperties.Name="{DynamicResource Automation.MinuteUp}"/>
                 <TextBox x:Name="MinuteBox"
+                         AutomationProperties.Name="{DynamicResource Automation.Minute}"
                          Classes="digit"
                          Width="24" Height="22"
                          TextAlignment="Center"
                          VerticalContentAlignment="Center"
                          FontSize="13"
                          MaxLength="2"/>
-                <Button x:Name="MinuteDown" Classes="step" Content="▼" Click="MinuteDown_Click"/>
+                <Button x:Name="MinuteDown" Classes="step" Content="▼" Click="MinuteDown_Click"
+                        AutomationProperties.Name="{DynamicResource Automation.MinuteDown}"/>
             </StackPanel>
 
         </StackPanel>

@@ -2,14 +2,16 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="PayBeat.App.Views.NormalView">
 
-    <Border Background="{DynamicResource BaseBrush}"
-            CornerRadius="{DynamicResource RadiusLg}"
-            Width="300"
-            Padding="20,18"
-            BorderBrush="{DynamicResource OverlayBrush}"
-            BorderThickness="1">
+    <Grid Width="300">
 
-        <StackPanel>
+        <!-- Only the background follows the opacity setting; the content above stays fully opaque. -->
+        <Border Background="{DynamicResource BaseBrush}"
+                CornerRadius="{DynamicResource RadiusLg}"
+                BorderBrush="{DynamicResource OverlayBrush}"
+                BorderThickness="1"
+                Opacity="{Binding $parent[Window].BackgroundOpacity}"/>
+
+        <StackPanel Margin="21,19">
 
             <!-- Header -->
             <TextBlock Text="PayBeat"
@@ -76,5 +78,5 @@
             </Grid>
 
         </StackPanel>
-    </Border>
+    </Grid>
 </UserControl>

@@ -44,6 +44,7 @@
                         Grid.Column="1"
                         Classes="icon"
                         Content="✕"
+                        AutomationProperties.Name="{DynamicResource Automation.Close}"
                         Margin="0,0,-8,0"
                         Command="{Binding CancelCommand}"/>
             </Grid>
@@ -104,18 +105,18 @@
                                 <Grid Classes="row" ColumnDefinitions="*,Auto">
                                     <TextBlock Grid.Column="0" Text="{DynamicResource Settings.WorkHours}" Classes="fieldLabel"/>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <controls:TimePickerControl SelectedTime="{Binding WorkStart}"/>
+                                        <controls:TimePickerControl SelectedTime="{Binding WorkStart}" Label="{DynamicResource Automation.WorkStart}"/>
                                         <TextBlock Text="–" Foreground="{DynamicResource MutedBrush}" FontSize="13" VerticalAlignment="Center" Margin="6,0"/>
-                                        <controls:TimePickerControl SelectedTime="{Binding WorkEnd}"/>
+                                        <controls:TimePickerControl SelectedTime="{Binding WorkEnd}" Label="{DynamicResource Automation.WorkEnd}"/>
                                     </StackPanel>
                                 </Grid>
                                 <Border Classes="divider"/>
                                 <Grid Classes="row" ColumnDefinitions="*,Auto">
                                     <CheckBox Grid.Column="0" Content="{DynamicResource Settings.LunchBreakEnabled}" IsChecked="{Binding LunchBreakEnabled}" VerticalAlignment="Center"/>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" IsEnabled="{Binding LunchBreakEnabled}">
-                                        <controls:TimePickerControl SelectedTime="{Binding LunchBreakStart}"/>
+                                        <controls:TimePickerControl SelectedTime="{Binding LunchBreakStart}" Label="{DynamicResource Settings.LunchBreakStart}"/>
                                         <TextBlock Text="–" Foreground="{DynamicResource MutedBrush}" FontSize="13" VerticalAlignment="Center" Margin="6,0"/>
-                                        <controls:TimePickerControl SelectedTime="{Binding LunchBreakEnd}"/>
+                                        <controls:TimePickerControl SelectedTime="{Binding LunchBreakEnd}" Label="{DynamicResource Settings.LunchBreakEnd}"/>
                                     </StackPanel>
                                 </Grid>
                                 <Border Classes="divider"/>

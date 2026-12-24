@@ -114,4 +114,15 @@
     <x:String x:Key="Notification.UpdateAvailableTitle">Update Available</x:String>
     <x:String x:Key="Notification.UpdateAvailableBody">PayBeat v{0} is available. Open About to update.</x:String>
 
+    <!-- Screen reader names for controls without a text label -->
+    <x:String x:Key="Automation.WorkStart">Work start</x:String>
+    <x:String x:Key="Automation.WorkEnd">Work end</x:String>
+    <x:String x:Key="Automation.Close">Close</x:String>
+    <x:String x:Key="Automation.HourUp">Increase hour</x:String>
+    <x:String x:Key="Automation.HourDown">Decrease hour</x:String>
+    <x:String x:Key="Automation.MinuteUp">Increase minute</x:String>
+    <x:String x:Key="Automation.MinuteDown">Decrease minute</x:String>
+    <x:String x:Key="Automation.Hour">Hour</x:String>
+    <x:String x:Key="Automation.Minute">Minute</x:String>
+
 </ResourceDictionary>
