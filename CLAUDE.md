@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 - Windows 10/11 x64 is the supported and tested platform. The UI is Avalonia, so macOS/Linux should build, but they are untested and the platform-specific features fall back to no-ops there.
 
 ## Build & Run
@@ -19,7 +19,7 @@ dotnet run --project src/PayBeat.App/PayBeat.App.csproj
 # Test
 dotnet test tests/PayBeat.App.Tests
 
-# Publish (portable, requires the .NET 10 Runtime on target machine)
+# Publish (portable, requires the .NET 11 Runtime on target machine)
 dotnet publish src/PayBeat.App/PayBeat.App.csproj -c Release
 
 # Publish (self-contained, no runtime prerequisite)
@@ -30,7 +30,7 @@ Output goes to `artifacts/bin/PayBeat.App/release/`.
 
 ## Architecture
 
-Avalonia floating widget app (.NET 10, MVVM). Shows real-time earnings as a borderless, always-on-top window, plus a system tray icon for display-mode switching, Settings/About, and Exit. Toast notifications are drawn by the app itself.
+Avalonia floating widget app (.NET 11, MVVM). Shows real-time earnings as a borderless, always-on-top window, plus a system tray icon for display-mode switching, Settings/About, and Exit. Toast notifications are drawn by the app itself.
 
 **Data flow:**
 `DispatcherTimer` (configurable interval) → `MainViewModel.Refresh()` → `EarningsCalculator.Calculate()` → bound properties update the active view.
@@ -70,12 +70,12 @@ Avalonia floating widget app (.NET 10, MVVM). Shows real-time earnings as a bord
 
 | File | Purpose |
 |------|---------|
-| `global.json` | Pins SDK to `10.0.100` with `rollForward: latestMinor` |
+| `global.json` | Pins SDK to `11.0.100` with `rollForward: latestMinor` |
 | `Directory.Build.props` | Shared build properties: `Nullable`, `ImplicitUsings`, `LangVersion`, `UseArtifactsOutput`, `TreatWarningsAsErrors`, `SatelliteResourceLanguages` (en;zh-CN), `DebugType=embedded`, `MinVerTagPrefix=v`. Imports optional `Directory.Build.user` for local, gitignored overrides (e.g. a custom `ArtifactsPath`). |
 | `Directory.Packages.props` | Central package versions (`ManagePackageVersionsCentrally=true`) |
 | `nuget.config` | Restricts package sources to nuget.org only (`<clear/>` overrides global config) |
 
-`PayBeat.App.csproj` targets plain `net10.0` (`OutputType=WinExe`), references `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, uses `AvaloniaResource` items for the icon/screenshots, a custom `AssemblyName=PayBeat` (differs from the project name), and strips the ~100 MB of native `.pdb` files from publish output.
+`PayBeat.App.csproj` targets plain `net11.0` (`OutputType=WinExe`), references `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, uses `AvaloniaResource` items for the icon/screenshots, a custom `AssemblyName=PayBeat` (differs from the project name), and strips the ~100 MB of native `.pdb` files from publish output.
 
 Artifacts output to `artifacts/bin/<ProjectName>/<config>/` (SDK artifacts layout via `UseArtifactsOutput=true`).
 
@@ -87,7 +87,7 @@ Artifacts output to `artifacts/bin/<ProjectName>/<config>/` (SDK artifacts layou
 
 ## CI / Release
 
-`.github/workflows/ci.yml` has four jobs (.NET 10). `build` (Windows) runs on every push and just compiles and tests. `package-mac` (`macos-latest`, `needs: build`, tag-only) runs `scripts/build-mac-app.sh` for `osx-arm64` only (the script also accepts `osx-x64`, but Intel builds are not shipped) to produce `PayBeat-<tag>-macos-<rid>.dmg` — a self-contained `PayBeat.app` with a generated `.icns`, an `Info.plist` (`LSUIElement=true`, so no Dock icon), and an ad-hoc `codesign` — and uploads it as an artifact. The app is not notarized, so users must right-click → Open or run `xattr -cr PayBeat.app` (documented in the README). `release` (Windows) runs `needs: [build, package-mac]` with a job-level `if: startsWith(github.ref, 'refs/tags/v')` and is the only job that creates the GitHub Release (it downloads the mac artifacts and attaches them); only on a `v*` tag push does it publish a portable (`--no-self-contained`) and a self-contained `win-x64` build, both with `-p:PublishSingleFile=true` (the property is deliberately not set in the csproj), zip each (`PayBeat-<version>-portable-runtime-required-win-x64.zip`, `PayBeat-<version>-portable-standalone-win-x64.zip`), publish a separate regular (multi-file, not single-file) self-contained build into `publish-selfcontained/`, compile `installer/PayBeat.iss` with Inno Setup (installed via winget) into `PayBeat-<version>-setup-win-x64.exe`, and write `SHA256SUMS.txt` for the setup exe (the in-app updater requires it), and create a GitHub Release via `softprops/action-gh-release` with the zips, the setup exe, `SHA256SUMS.txt` and the macOS dmg. `homebrew` (ubuntu, `needs: release`, skipped for pre-release tags containing `-`) downloads the dmg artifact, rewrites `Casks/paybeat.rb` (version + sha256) in `coldhighsun/homebrew-tap` and pushes it; it needs the repo secret `HOMEBREW_TAP_TOKEN` (a PAT with contents write access to the tap). Users install with `brew install --cask coldhighsun/tap/paybeat`; the cask's `postflight` strips the quarantine flag since the app is not notarized. All Windows publish steps pass `-p:OfficialBuild=true`, which enables the in-app automatic update check. The installer is actually named `PayBeat-v<version>-setup-win-x64.exe` (matched by `UpdateService.SetupPattern`). Versioning is derived from git tags via MinVer (e.g. `v1.2.0`); locally, ensure the tag is reachable from HEAD for a meaningful version. The installer script itself takes its version from `/DAppVersion=<version>` (tag name with the `v` prefix stripped), not MinVer. Publish output contains `PayBeat.exe` plus the native SkiaSharp/HarfBuzz/ANGLE DLLs, so the installer packages the whole multi-file publish folder; the zips contain the single-file exe plus the native DLLs that cannot be bundled.
+`.github/workflows/ci.yml` has four jobs (.NET 11). `build` (Windows) runs on every push and just compiles and tests. `package-mac` (`macos-latest`, `needs: build`, tag-only) runs `scripts/build-mac-app.sh` for `osx-arm64` only (the script also accepts `osx-x64`, but Intel builds are not shipped) to produce `PayBeat-<tag>-macos-<rid>.dmg` — a self-contained `PayBeat.app` with a generated `.icns`, an `Info.plist` (`LSUIElement=true`, so no Dock icon), and an ad-hoc `codesign` — and uploads it as an artifact. The app is not notarized, so users must right-click → Open or run `xattr -cr PayBeat.app` (documented in the README). `release` (Windows) runs `needs: [build, package-mac]` with a job-level `if: startsWith(github.ref, 'refs/tags/v')` and is the only job that creates the GitHub Release (it downloads the mac artifacts and attaches them); only on a `v*` tag push does it publish a portable (`--no-self-contained`) and a self-contained `win-x64` build, both with `-p:PublishSingleFile=true` (the property is deliberately not set in the csproj), zip each (`PayBeat-<version>-portable-runtime-required-win-x64.zip`, `PayBeat-<version>-portable-standalone-win-x64.zip`), publish a separate regular (multi-file, not single-file) self-contained build into `publish-selfcontained/`, compile `installer/PayBeat.iss` with Inno Setup (installed via winget) into `PayBeat-<version>-setup-win-x64.exe`, and write `SHA256SUMS.txt` for the setup exe (the in-app updater requires it), and create a GitHub Release via `softprops/action-gh-release` with the zips, the setup exe, `SHA256SUMS.txt` and the macOS dmg. `homebrew` (ubuntu, `needs: release`, skipped for pre-release tags containing `-`) downloads the dmg artifact, rewrites `Casks/paybeat.rb` (version + sha256) in `coldhighsun/homebrew-tap` and pushes it; it needs the repo secret `HOMEBREW_TAP_TOKEN` (a PAT with contents write access to the tap). Users install with `brew install --cask coldhighsun/tap/paybeat`; the cask's `postflight` strips the quarantine flag since the app is not notarized. All Windows publish steps pass `-p:OfficialBuild=true`, which enables the in-app automatic update check. The installer is actually named `PayBeat-v<version>-setup-win-x64.exe` (matched by `UpdateService.SetupPattern`). Versioning is derived from git tags via MinVer (e.g. `v1.2.0`); locally, ensure the tag is reachable from HEAD for a meaningful version. The installer script itself takes its version from `/DAppVersion=<version>` (tag name with the `v` prefix stripped), not MinVer. Publish output contains `PayBeat.exe` plus the native SkiaSharp/HarfBuzz/ANGLE DLLs, so the installer packages the whole multi-file publish folder; the zips contain the single-file exe plus the native DLLs that cannot be bundled.
 
 `installer/PayBeat.iss` packages the self-contained publish output into a per-user installer (`PrivilegesRequired=lowest`, installs under `{localappdata}\Programs\PayBeat`, no UAC prompt). It closes the running app itself on a silent update (`CloseApplications=yes`, `/RELAUNCH=1` starts the app again via a `[Run]` entry), and in interactive mode refuses to install/uninstall while the app is running (checks the `PayBeat_SingleInstance` mutex from `App.axaml.cs`) and cleans up `%APPDATA%\PayBeat` and the HKCU `Run` startup entry on uninstall. Build the publish output first (`dotnet publish ... --self-contained -o publish-selfcontained/`), then compile with `ISCC.exe installer\PayBeat.iss /DAppVersion=<version>`.
 

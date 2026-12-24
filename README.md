@@ -8,7 +8,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/coldhighsun/PayBeat?label=release)](https://github.com/coldhighsun/PayBeat/releases/latest)
 [![Pre-release](https://img.shields.io/github/v/release/coldhighsun/PayBeat?include_prereleases&sort=semver&label=pre-release)](https://github.com/coldhighsun/PayBeat/releases)
 [![Downloads](https://img.shields.io/github/downloads/coldhighsun/PayBeat/total?label=downloads)](https://github.com/coldhighsun/PayBeat/releases)
-[![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/11.0)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0078D6)](https://github.com/coldhighsun/PayBeat/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Issues](https://img.shields.io/github/issues/coldhighsun/PayBeat?label=issues)](https://github.com/coldhighsun/PayBeat/issues)
@@ -63,7 +63,7 @@ Settings window (dark theme shown; the light theme follows the OS):
 ## Requirements
 
 - Windows 10 / 11 (x64), or macOS 14+ (Apple Silicon only, experimental)
-- Portable download: [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) must be installed
+- Portable download: [.NET 11 Runtime](https://dotnet.microsoft.com/download/dotnet/11.0) must be installed
 - Self-contained download: no runtime installation needed, everything is bundled
 
 PayBeat is built on [Avalonia](https://avaloniaui.net/), so the code base is cross-platform. Official release packages cover Windows and (experimental, untested) macOS; Linux builds are untested. The platform-specific features (global hotkey, "run at startup", z-order enforcement) fall back to no-ops outside Windows.
@@ -72,7 +72,7 @@ PayBeat is built on [Avalonia](https://avaloniaui.net/), so the code base is cro
 
 Grab the latest release from the [Releases page](https://github.com/coldhighsun/PayBeat/releases/latest). Three `win-x64` packages are published per version:
 
-- `PayBeat-<version>-portable-runtime-required-win-x64.zip` — smaller, requires the .NET 10 Runtime
+- `PayBeat-<version>-portable-runtime-required-win-x64.zip` — smaller, requires the .NET 11 Runtime
 - `PayBeat-<version>-portable-standalone-win-x64.zip` — larger, runs standalone with no prerequisites
 - `PayBeat-<version>-setup-win-x64.exe` — self-contained installer (no runtime prerequisite); installs per-user, adds a Start Menu shortcut, and registers for uninstall
 

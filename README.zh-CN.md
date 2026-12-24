@@ -8,7 +8,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/coldhighsun/PayBeat?label=release)](https://github.com/coldhighsun/PayBeat/releases/latest)
 [![Pre-release](https://img.shields.io/github/v/release/coldhighsun/PayBeat?include_prereleases&sort=semver&label=pre-release)](https://github.com/coldhighsun/PayBeat/releases)
 [![Downloads](https://img.shields.io/github/downloads/coldhighsun/PayBeat/total?label=downloads)](https://github.com/coldhighsun/PayBeat/releases)
-[![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/11.0)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0078D6)](https://github.com/coldhighsun/PayBeat/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Issues](https://img.shields.io/github/issues/coldhighsun/PayBeat?label=issues)](https://github.com/coldhighsun/PayBeat/issues)
@@ -64,7 +64,7 @@ PayBeat 是一款桌面悬浮组件（支持 Windows 和 macOS），以秒为单
 ## 系统要求
 
 - Windows 10 / 11（x64），或 macOS 14+（仅 Apple 芯片，实验性）
-- 便携版：需安装 [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
+- 便携版：需安装 [.NET 11 Runtime](https://dotnet.microsoft.com/download/dotnet/11.0)
 - 独立版：无需安装任何运行时，开箱即用
 
 PayBeat 基于 [Avalonia](https://avaloniaui.net/) 构建，代码本身是跨平台的。目前官方发布包提供 Windows 版本和实验性（未经充分测试）的 macOS 版本；Linux 版本尚未测试。平台相关功能（全局热键、开机自启动、置顶强化）在非 Windows 平台上会降级为空实现。
@@ -73,7 +73,7 @@ PayBeat 基于 [Avalonia](https://avaloniaui.net/) 构建，代码本身是跨�
 
 前往 [Releases 页面](https://github.com/coldhighsun/PayBeat/releases/latest) 下载最新版本。每个版本会发布三个 `win-x64` 安装包：
 
-- `PayBeat-<version>-portable-runtime-required-win-x64.zip` — 体积较小，需预装 .NET 10 Runtime
+- `PayBeat-<version>-portable-runtime-required-win-x64.zip` — 体积较小，需预装 .NET 11 Runtime
 - `PayBeat-<version>-portable-standalone-win-x64.zip` — 体积较大，内置运行时，无需任何前置依赖
 - `PayBeat-<version>-setup-win-x64.exe` — 内置运行时的安装程序，无需前置依赖；按当前用户安装，创建开始菜单快捷方式并支持卸载
 
