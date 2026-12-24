@@ -600,11 +600,11 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Sets the window size from pixel bounds using the window's current render scaling.
+    /// Sets the window size from screen bounds using the window's current desktop scaling.
     /// </summary>
     private void ApplySize(PixelRect bounds)
     {
-        var scale = RenderScaling;
+        var scale = DesktopScaling;
         Width = bounds.Width / scale;
         Height = bounds.Height / scale;
     }
