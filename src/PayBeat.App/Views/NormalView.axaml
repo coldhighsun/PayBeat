@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PayBeat.App.Views.Controls"
              x:Class="PayBeat.App.Views.NormalView">
 
     <Grid Width="300">
@@ -38,44 +39,35 @@
                          Foreground="{DynamicResource BlueBrush}"
                          BorderThickness="0"/>
 
-            <!-- Time range -->
+            <!-- Time range. Label and digits come from different fonts, so they are runs of one TextBlock
+                 to share a baseline. -->
             <Grid Margin="0,0,0,12" ColumnDefinitions="*,*">
-                <StackPanel Grid.Column="0" Orientation="Horizontal">
-                    <TextBlock Text="{DynamicResource View.WorkStart}"
-                               Foreground="{DynamicResource SubtextBrush}"
-                               FontSize="11"/>
-                    <TextBlock Text="{Binding WorkStart, StringFormat=HH:mm, Mode=OneWay}"
-                               Foreground="{DynamicResource SubtextBrush}"
-                               FontSize="11"/>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                    <TextBlock Text="{DynamicResource View.WorkEnd}"
-                               Foreground="{DynamicResource SubtextBrush}"
-                               FontSize="11"/>
-                    <TextBlock Text="{Binding WorkEnd, StringFormat=HH:mm, Mode=OneWay}"
-                               Foreground="{DynamicResource SubtextBrush}"
-                               FontSize="11"/>
-                </StackPanel>
+                <TextBlock Grid.Column="0"
+                           Foreground="{DynamicResource SubtextBrush}"
+                           FontSize="11">
+                    <Run Text="{DynamicResource View.WorkStart}"/><Run Text="{Binding WorkStart, StringFormat=HH:mm, Mode=OneWay}"/>
+                </TextBlock>
+                <TextBlock Grid.Column="1"
+                           HorizontalAlignment="Right"
+                           Foreground="{DynamicResource SubtextBrush}"
+                           FontSize="11">
+                    <Run Text="{DynamicResource View.WorkEnd}"/><Run Text="{Binding WorkEnd, StringFormat=HH:mm, Mode=OneWay}"/>
+                </TextBlock>
             </Grid>
 
             <!-- Separator -->
             <Border Height="1" Background="{DynamicResource SurfaceBrush}" Margin="0,0,0,12"/>
 
             <!-- Daily total -->
-            <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Grid.Column="0"
-                           Text="{DynamicResource View.DailySalary}"
+            <controls:BaselineRow>
+                <TextBlock Text="{DynamicResource View.DailySalary}"
                            Foreground="{DynamicResource MutedBrush}"
                            FontSize="11"/>
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <TextBlock Text="{Binding Currency, Mode=OneWay}"
-                               Foreground="{DynamicResource MutedBrush}"
-                               FontSize="11"/>
-                    <TextBlock Text="{Binding DailySalaryFormatted, Mode=OneWay}"
-                               Foreground="{DynamicResource MutedBrush}"
-                               FontSize="11"/>
-                </StackPanel>
-            </Grid>
+                <TextBlock Foreground="{DynamicResource MutedBrush}"
+                           FontSize="11">
+                    <Run Text="{Binding Currency, Mode=OneWay}"/><Run Text="{Binding DailySalaryFormatted, Mode=OneWay}"/>
+                </TextBlock>
+            </controls:BaselineRow>
 
         </StackPanel>
     </Grid>
