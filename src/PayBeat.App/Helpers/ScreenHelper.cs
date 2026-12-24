@@ -68,14 +68,15 @@ internal static class ScreenHelper
         string.IsNullOrEmpty(GetCurrentScreen(window)?.DisplayName) ? null : GetCurrentScreen(window)!.DisplayName;
 
     /// <summary>
-    /// Returns the window's size in device pixels.
+    /// Returns the window's size in desktop coordinates, the unit of <see cref="Window.Position"/> and of screen bounds:
+    /// device pixels on Windows, points on macOS (where <c>RenderScaling</c> differs on Retina screens).
     /// </summary>
     /// <param name="window">The window.</param>
-    /// <returns>The pixel size, or zero when the window has not been measured.</returns>
+    /// <returns>The size, or zero when the window has not been measured.</returns>
     public static PixelSize GetPixelSize(Window window)
     {
         var frame = window.FrameSize ?? window.ClientSize;
-        var scale = window.RenderScaling;
+        var scale = window.DesktopScaling;
         return new PixelSize((int)Math.Ceiling(frame.Width * scale), (int)Math.Ceiling(frame.Height * scale));
     }
 }
