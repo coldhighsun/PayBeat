@@ -57,12 +57,10 @@ jobs:
           path: PayBeat-*-macos-*.dmg
           if-no-files-found: error
 
-  release:
-    needs: [build, package-mac]
+  package-windows:
+    needs: build
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: windows-latest
-    permissions:
-      contents: write
 
     steps:
       - uses: actions/checkout@v7
@@ -120,6 +118,30 @@ jobs:
           $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  $($setup.Name)" | Out-File -FilePath SHA256SUMS.txt -Encoding ascii
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-win-x64
+          path: |
+            ${{ env.ZIP_NAME }}
+            ${{ env.ZIP_NAME_SELFCONTAINED }}
+            ${{ env.SETUP_NAME }}
+            SHA256SUMS.txt
+          if-no-files-found: error
+
+  release:
+    needs: [package-windows, package-mac]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download Windows packages
+        uses: actions/download-artifact@v8
+        with:
+          name: windows-win-x64
+          path: windows-packages
+
       - name: Download macOS packages
         uses: actions/download-artifact@v8
         with:
@@ -132,11 +154,11 @@ jobs:
         with:
           name: PayBeat ${{ github.ref_name }}
           files: |
-            ${{ env.ZIP_NAME }}
-            ${{ env.ZIP_NAME_SELFCONTAINED }}
-            ${{ env.SETUP_NAME }}
-            SHA256SUMS.txt
+            windows-packages/*.zip
+            windows-packages/installer-output/*.exe
+            windows-packages/SHA256SUMS.txt
             macos-packages/*.dmg
+          fail_on_unmatched_files: true
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
 
