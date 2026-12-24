@@ -228,7 +228,7 @@
 
     <!-- Settings layout: grouped cards made of fixed-height rows (label left, control right) -->
     <Style Selector="Border.group">
-        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource SettingsCardBrush}"/>
         <Setter Property="CornerRadius" Value="{DynamicResource RadiusMd}"/>
         <Setter Property="Padding" Value="14,4"/>
         <Setter Property="Margin" Value="0,0,0,16"/>

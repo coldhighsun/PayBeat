@@ -24,6 +24,14 @@ public sealed class FakeWindowService : IWindowService
     } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the fake reports menu bar title support.
+    /// </summary>
+    public bool IsMenuBarTitleSupported
+    {
+        get; set;
+    } = true;
+
+    /// <summary>
     /// Gets how many times the hotkey was suspended.
     /// </summary>
     public int SuspendCount

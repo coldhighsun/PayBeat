@@ -354,6 +354,25 @@ public sealed class SettingsViewModelTests : IDisposable
         vm.IsMiniMode.Should().BeFalse();
     }
 
+    [Fact]
+    public void IsMenuBarTitleSupported_UnsupportedPlatform_IsFalse()
+    {
+        _windows.IsMenuBarTitleSupported = false;
+
+        CreateViewModel().IsMenuBarTitleSupported.Should().BeFalse();
+    }
+
+    [Fact]
+    public void SaveCommand_ShowAmountInMenuBarDisabled_PersistsAndApplies()
+    {
+        var vm = CreateViewModel();
+        vm.ShowAmountInMenuBar = false;
+
+        vm.SaveCommand.Execute(null);
+
+        _settings.Load().ShowAmountInMenuBar.Should().BeFalse();
+    }
+
     /// <summary>
     /// Verifies the hotkey section follows the window service's platform support.
     /// </summary>

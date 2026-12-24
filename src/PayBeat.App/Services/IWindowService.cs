@@ -43,4 +43,12 @@ public interface IWindowService
     {
         get;
     }
+
+    /// <summary>
+    /// Gets a value indicating whether this platform can show text next to the tray icon.
+    /// </summary>
+    bool IsMenuBarTitleSupported
+    {
+        get;
+    }
 }

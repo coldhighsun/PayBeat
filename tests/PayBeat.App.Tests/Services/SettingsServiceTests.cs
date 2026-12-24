@@ -74,6 +74,15 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     /// <summary>
+    /// Verifies the menu bar amount is on by default.
+    /// </summary>
+    [Fact]
+    public void Defaults_ShowAmountInMenuBar_IsEnabled()
+    {
+        new SalarySettings().ShowAmountInMenuBar.Should().BeTrue();
+    }
+
+    /// <summary>
     /// Verifies a corrupt file falls back to defaults and is backed up.
     /// </summary>
     [Fact]

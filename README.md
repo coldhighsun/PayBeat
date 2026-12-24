@@ -35,6 +35,7 @@ PayBeat is a borderless, always-on-top desktop widget (Windows and macOS) that s
 - Flex mode is a fullscreen "show-off" view with a huge earnings figure, full workday stats, and a decorative animated background
 - Each mode remembers its last position independently, with multi-monitor support
 - System tray icon with a context menu (display mode, Settings, About, Exit); left-click brings the widget to the front with a brief scale-up flash
+- On macOS the current earnings are shown next to the menu bar icon (can be turned off under Settings → Display)
 - Global hotkey to show / hide all windows (default `Ctrl+Alt+X`, Windows only)
 - Optional lunch break deduction and weekend earnings
 - Tray balloon notifications for an end-of-day reminder, earnings milestones, and available updates — clicking an update notification opens the About window

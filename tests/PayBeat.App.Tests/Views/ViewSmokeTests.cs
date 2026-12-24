@@ -228,6 +228,55 @@ public sealed class ViewSmokeTests : IDisposable
     }
 
     /// <summary>
+    /// Verifies the widget options are disabled only while no widget is shown.
+    /// </summary>
+    [AvaloniaFact]
+    public void SettingsWindow_NoneMode_DisablesWidgetOptions()
+    {
+        PrepareApplication("zh-CN", "light");
+        var settings = new SettingsService(Path.Combine(_dir, "settings.json"));
+        var viewModel = new SettingsViewModel(settings, new FakeSettingsApplier(), new FakeStartupService(), new FakeWindowService(), new FakeAppearanceService());
+        var window = new SettingsWindow { DataContext = viewModel };
+        window.Show();
+        window.FindControl<TabControl>("SettingsTabs")!.SelectedIndex = 2;
+        Dispatcher.UIThread.RunJobs();
+        var options = window.GetVisualDescendants().OfType<StackPanel>().Single(p => p.Classes.Contains("widgetOptions"));
+
+        options.IsEnabled.Should().BeTrue();
+
+        viewModel.IsNoneMode = true;
+        Render(window, "settings-2-none-zh-CN-light");
+
+        options.IsEnabled.Should().BeFalse();
+        // The theme applies to every window, so it stays available.
+        window.GetVisualDescendants().OfType<ComboBox>().Single(box => box.IsVisible).IsEffectivelyEnabled.Should().BeTrue();
+        window.Close();
+    }
+
+    /// <summary>
+    /// Verifies the window is shortened only on a screen too small for it.
+    /// </summary>
+    [AvaloniaFact]
+    public void SettingsWindow_FitToWorkArea_ShrinksOnlyWhenTooTall()
+    {
+        PrepareApplication("zh-CN", "light");
+        var settings = new SettingsService(Path.Combine(_dir, "settings.json"));
+        var viewModel = new SettingsViewModel(settings, new FakeSettingsApplier(), new FakeStartupService(), new FakeWindowService(), new FakeAppearanceService());
+        var window = new SettingsWindow { DataContext = viewModel };
+        window.Show();
+        var fullHeight = window.Height;
+
+        window.FitToWorkArea(new Avalonia.PixelRect(0, 0, 1920, 1600), 1.5);
+        window.Height.Should().Be(fullHeight);
+
+        window.FitToWorkArea(new Avalonia.PixelRect(0, 0, 1920, 1008), 1.5);
+        window.Height.Should().Be(672);
+        Render(window, "settings-0-short-zh-CN-light");
+
+        window.Close();
+    }
+
+    /// <summary>
     /// Verifies the settings title-bar close button runs the cancel command.
     /// </summary>
     [AvaloniaFact]

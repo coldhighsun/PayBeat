@@ -34,6 +34,7 @@
     <x:String x:Key="Settings.Section.Refresh">刷新</x:String>
     <x:String x:Key="Settings.Section.Reminders">提醒</x:String>
     <x:String x:Key="Settings.Section.Widget">悬浮窗</x:String>
+    <x:String x:Key="Settings.Section.MenuBar">菜单栏</x:String>
     <x:String x:Key="Settings.Section.General">常规</x:String>
     <x:String x:Key="Settings.DailySalary">日薪</x:String>
     <x:String x:Key="Settings.WorkHours">工作时间</x:String>
@@ -65,6 +66,7 @@
     <!-- System tab -->
     <x:String x:Key="Settings.Tab.System">系统</x:String>
     <x:String x:Key="Settings.RunAtStartup">开机自动启动</x:String>
+    <x:String x:Key="Settings.ShowAmountInMenuBar">菜单栏显示金额</x:String>
     <x:String x:Key="Settings.Language">语言</x:String>
     <x:String x:Key="Settings.LanguageAuto">自动</x:String>
     <x:String x:Key="Settings.Theme">主题</x:String>

@@ -2,6 +2,7 @@ using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Platform;
+using PayBeat.App.Platform;
 using PayBeat.App.ViewModels;
 
 namespace PayBeat.App.Services;
@@ -53,6 +54,11 @@ public sealed class TrayIconService : IDisposable
     private readonly NativeMenu _exitOnlyMenu;
 
     /// <summary>
+    /// Shows the earnings next to the tray icon where the platform allows it.
+    /// </summary>
+    private readonly IMenuBarTitle _menuBarTitle;
+
+    /// <summary>
     /// Source of the display-mode state and commands the tray menu invokes.
     /// </summary>
     private readonly MainViewModel _viewModel;
@@ -67,9 +73,11 @@ public sealed class TrayIconService : IDisposable
     /// </summary>
     /// <param name="viewModel">Source of the display-mode state and commands the tray menu invokes.</param>
     /// <param name="onActivate">Invoked when the user clicks the tray icon.</param>
-    public TrayIconService(MainViewModel viewModel, Action onActivate)
+    /// <param name="menuBarTitle">Shows the earnings next to the tray icon.</param>
+    public TrayIconService(MainViewModel viewModel, Action onActivate, IMenuBarTitle menuBarTitle)
     {
         _viewModel = viewModel;
+        _menuBarTitle = menuBarTitle;
 
         _flexMenuItem = CreateCheckItem("Menu.Flex", _viewModel.SetFlexModeCommand);
         _normalMenuItem = CreateCheckItem("Menu.Normal", _viewModel.SetNormalModeCommand);
@@ -114,6 +122,7 @@ public sealed class TrayIconService : IDisposable
         TrayIcon.SetIcons(Application.Current!, [_trayIcon]);
 
         UpdateDisplayModeChecks();
+        UpdateMenuBarTitle();
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
     }
 
@@ -127,6 +136,7 @@ public sealed class TrayIconService : IDisposable
         _isHidden = isHidden;
         _trayIcon.Menu = isHidden ? _exitOnlyMenu : _fullMenu;
         _trayIcon.ToolTipText = isHidden ? LocalizationService.Get("Tray.HiddenTooltip") : TooltipText();
+        UpdateMenuBarTitle();
     }
 
     /// <inheritdoc/>
@@ -162,6 +172,11 @@ public sealed class TrayIconService : IDisposable
         if (e.PropertyName == nameof(MainViewModel.EarnedFormatted) && !_isHidden)
         {
             _trayIcon.ToolTipText = TooltipText();
+            UpdateMenuBarTitle();
+        }
+        else if (e.PropertyName == nameof(MainViewModel.ShowAmountInMenuBar))
+        {
+            UpdateMenuBarTitle();
         }
         else if (e.PropertyName == nameof(MainViewModel.DisplayMode))
         {
@@ -177,6 +192,12 @@ public sealed class TrayIconService : IDisposable
         var text = _viewModel.EarnedFormatted;
         return text.Length > 63 ? text[..63] : text;
     }
+
+    /// <summary>
+    /// Shows the live earnings next to the tray icon, or clears them when turned off or hidden.
+    /// </summary>
+    private void UpdateMenuBarTitle() =>
+        _menuBarTitle.SetTitle(_viewModel.ShowAmountInMenuBar && !_isHidden ? _viewModel.EarnedFormatted : null);
 
     /// <summary>
     /// Updates the display-mode check marks from the view model.

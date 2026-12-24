@@ -13,11 +13,13 @@ namespace PayBeat.App.Services;
 /// <param name="settingsService">Settings service handed to the windows it creates.</param>
 /// <param name="startupService">Platform startup service handed to the settings view model.</param>
 /// <param name="hotkeyService">Hotkey service paused while the settings window captures keys.</param>
+/// <param name="menuBarTitle">Tells the settings window whether the menu bar option applies.</param>
 /// <param name="desktop">The desktop lifetime that owns all windows.</param>
 public sealed class AppWindowService(
     SettingsService settingsService,
     IStartupService startupService,
     IHotkeyService hotkeyService,
+    IMenuBarTitle menuBarTitle,
     IClassicDesktopStyleApplicationLifetime desktop) : IWindowService
 {
     /// <summary>
@@ -46,6 +48,9 @@ public sealed class AppWindowService(
 
     /// <inheritdoc/>
     public bool IsHotkeySupported => hotkeyService.IsSupported;
+
+    /// <inheritdoc/>
+    public bool IsMenuBarTitleSupported => menuBarTitle.IsSupported;
 
     /// <inheritdoc/>
     public void CloseSettings()
@@ -93,7 +98,7 @@ public sealed class AppWindowService(
     /// </summary>
     private void ShowOwned(Window window)
     {
-        if (MainWindow is { Topmost: true } main)
+        if (MainWindow is { Topmost: true, IsVisible: true } main)
         {
             window.Topmost = true;
             window.Show(main);
