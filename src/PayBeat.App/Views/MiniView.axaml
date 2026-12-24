@@ -9,12 +9,16 @@
         </Style>
     </UserControl.Styles>
 
-    <Border Background="{DynamicResource BaseBrush}"
-            CornerRadius="{DynamicResource RadiusMd}"
-            BorderBrush="{DynamicResource OverlayBrush}"
-            BorderThickness="1">
+    <Grid>
 
-        <StackPanel>
+        <!-- Only the background follows the opacity setting; the content above stays fully opaque. -->
+        <Border Background="{DynamicResource BaseBrush}"
+                CornerRadius="{DynamicResource RadiusMd}"
+                BorderBrush="{DynamicResource OverlayBrush}"
+                BorderThickness="1"
+                Opacity="{Binding $parent[Window].BackgroundOpacity}"/>
+
+        <StackPanel Margin="1">
             <Grid Margin="12,7,12,7">
                 <!-- Invisible but measured: reserves the width of the maximum (full daily salary) amount. -->
                 <TextBlock Text="{Binding MiniWidthTemplate}"
@@ -43,5 +47,5 @@
                 </Border>
             </Border>
         </StackPanel>
-    </Border>
+    </Grid>
 </UserControl>

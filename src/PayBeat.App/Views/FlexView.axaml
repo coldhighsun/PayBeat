@@ -41,7 +41,10 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid x:Name="RootGrid">
+    <Grid>
+        <!-- Background layers: only these follow the opacity setting. -->
+        <Grid x:Name="RootGrid"
+              Opacity="{Binding $parent[Window].BackgroundOpacity}">
         <!-- Gradient stop colors come from the active theme and are assigned in code-behind. -->
         <Grid.Background>
             <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
@@ -72,6 +75,7 @@
                 <BlurEffect Radius="90"/>
             </Ellipse.Effect>
         </Ellipse>
+        </Grid>
 
         <Viewbox Stretch="Uniform" Margin="48">
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">

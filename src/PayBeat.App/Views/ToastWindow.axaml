@@ -64,6 +64,7 @@
             <Button x:Name="CloseButton"
                     Grid.Column="2"
                     Content="✕"
+                    AutomationProperties.Name="{DynamicResource Automation.Close}"
                     Classes="icon"
                     Width="24" Height="24"
                     Margin="4,10,10,0"

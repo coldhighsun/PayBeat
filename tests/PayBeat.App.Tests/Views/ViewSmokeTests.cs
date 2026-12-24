@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
@@ -297,6 +298,55 @@ public sealed class ViewSmokeTests : IDisposable
 
         amount.FontFeatures.Should().NotBeNull();
         amount.FontFeatures!.Select(f => f.Tag).Should().Contain("tnum");
+        window.Close();
+    }
+
+    /// <summary>
+    /// Verifies the opacity setting fades only the widget background, never the window and its text.
+    /// </summary>
+    /// <param name="mode">Display mode under test.</param>
+    [AvaloniaTheory]
+    [InlineData(DisplayMode.Normal)]
+    [InlineData(DisplayMode.Mini)]
+    [InlineData(DisplayMode.Flex)]
+    public void MainWindow_Opacity_AppliesToBackgroundOnly(DisplayMode mode)
+    {
+        PrepareApplication("en", "dark");
+        var settings = new SettingsService(Path.Combine(_dir, "settings.json"));
+        settings.Save(new SalarySettings { DisplayMode = mode, Opacity = 0.4 });
+        using var viewModel = new MainViewModel(settings, new FakeWindowService());
+        var window = new MainWindow(new NullTopmostEnforcer()) { DataContext = viewModel, IsRestoringStartupPosition = true };
+
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        var amount = window.GetVisualDescendants().OfType<TextBlock>()
+            .First(t => t.IsEffectivelyVisible && t.Text == viewModel.EarnedFormatted);
+
+        window.Opacity.Should().Be(1.0);
+        amount.GetSelfAndVisualAncestors().Should().OnlyContain(v => v.Opacity == 1.0);
+        window.GetVisualDescendants().Should().Contain(v => v.IsEffectivelyVisible && v.Opacity == 0.4);
+        window.Close();
+    }
+
+    /// <summary>
+    /// Verifies the glyph-only buttons of the settings window have screen reader names.
+    /// </summary>
+    [AvaloniaFact]
+    public void SettingsWindow_GlyphButtons_HaveAutomationNames()
+    {
+        PrepareApplication("en", "dark");
+        var settings = new SettingsService(Path.Combine(_dir, "settings.json"));
+        var viewModel = new SettingsViewModel(settings, new FakeSettingsApplier(), new FakeStartupService(), new FakeWindowService(), new FakeAppearanceService());
+        var window = new SettingsWindow { DataContext = viewModel };
+
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        var buttons = window.GetVisualDescendants().OfType<Button>()
+            .Where(b => b.Content is "✕" or "▲" or "▼")
+            .ToList();
+
+        buttons.Should().HaveCountGreaterThan(1);
+        buttons.Should().OnlyContain(b => !string.IsNullOrEmpty(AutomationProperties.GetName(b)));
         window.Close();
     }
 

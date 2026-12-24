@@ -114,4 +114,15 @@
     <x:String x:Key="Notification.UpdateAvailableTitle">发现新版本</x:String>
     <x:String x:Key="Notification.UpdateAvailableBody">PayBeat v{0} 已发布，打开"关于"窗口更新。</x:String>
 
+    <!-- Screen reader names for controls without a text label -->
+    <x:String x:Key="Automation.WorkStart">上班时间</x:String>
+    <x:String x:Key="Automation.WorkEnd">下班时间</x:String>
+    <x:String x:Key="Automation.Close">关闭</x:String>
+    <x:String x:Key="Automation.HourUp">增加小时</x:String>
+    <x:String x:Key="Automation.HourDown">减少小时</x:String>
+    <x:String x:Key="Automation.MinuteUp">增加分钟</x:String>
+    <x:String x:Key="Automation.MinuteDown">减少分钟</x:String>
+    <x:String x:Key="Automation.Hour">小时</x:String>
+    <x:String x:Key="Automation.Minute">分钟</x:String>
+
 </ResourceDictionary>
