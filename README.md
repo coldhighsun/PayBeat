@@ -76,6 +76,14 @@ Grab the latest release from the [Releases page](https://github.com/coldhighsun/
 - `PayBeat-<version>-portable-standalone-win-x64.zip` — larger, runs standalone with no prerequisites
 - `PayBeat-<version>-setup-win-x64.exe` — self-contained installer (no runtime prerequisite); installs per-user, adds a Start Menu shortcut, and registers for uninstall
 
+On Windows you can also install with [winget](https://learn.microsoft.com/windows/package-manager/winget/):
+
+```powershell
+winget install --id coldhighsun.PayBeat -e
+```
+
+Update with `winget upgrade --id coldhighsun.PayBeat -e`.
+
 Experimental macOS packages (self-contained `.app` bundles in `.dmg` images, no Dock icon — the app lives in the menu bar):
 
 - `PayBeat-<version>-macos-osx-arm64.dmg` — Apple Silicon

@@ -77,6 +77,14 @@ PayBeat 基于 [Avalonia](https://avaloniaui.net/) 构建，代码本身是跨�
 - `PayBeat-<version>-portable-standalone-win-x64.zip` — 体积较大，内置运行时，无需任何前置依赖
 - `PayBeat-<version>-setup-win-x64.exe` — 内置运行时的安装程序，无需前置依赖；按当前用户安装，创建开始菜单快捷方式并支持卸载
 
+Windows 上也可通过 [winget](https://learn.microsoft.com/zh-cn/windows/package-manager/winget/) 安装：
+
+```powershell
+winget install --id coldhighsun.PayBeat -e
+```
+
+升级使用 `winget upgrade --id coldhighsun.PayBeat -e`。
+
 实验性的 macOS 包（内置运行时的 `.app`（`.dmg` 镜像），不显示 Dock 图标，仅常驻菜单栏）：
 
 - `PayBeat-<version>-macos-osx-arm64.dmg` — Apple 芯片
