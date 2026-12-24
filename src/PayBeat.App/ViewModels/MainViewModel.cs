@@ -73,6 +73,9 @@ public class MainViewModel : ViewModelBase, ISettingsApplier, IDisposable
     /// <summary>Whether the window hides itself when docked to a screen edge.</summary>
     public bool AutoHideAtEdge => _settings.AutoHideAtEdge;
 
+    /// <summary>Whether the earnings are shown next to the menu bar icon.</summary>
+    public bool ShowAmountInMenuBar => _settings.ShowAmountInMenuBar;
+
     /// <summary>Currency symbol shown before the earnings amount.</summary>
     public string Currency => _settings.Currency;
 
@@ -244,6 +247,7 @@ public class MainViewModel : ViewModelBase, ISettingsApplier, IDisposable
         OnPropertyChanged(nameof(DisplayMode));
         OnPropertyChanged(nameof(AlwaysOnTop));
         OnPropertyChanged(nameof(AutoHideAtEdge));
+        OnPropertyChanged(nameof(ShowAmountInMenuBar));
         OnPropertyChanged(nameof(Opacity));
         OnPropertyChanged(nameof(IsNormalMode));
         OnPropertyChanged(nameof(IsMiniMode));

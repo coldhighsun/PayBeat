@@ -23,6 +23,8 @@
             <Color x:Key="FlexGradientMidColor">#181825</Color>
 
             <SolidColorBrush x:Key="BaseBrush" Color="#1E1E2E"/>
+            <SolidColorBrush x:Key="SettingsBackgroundBrush" Color="#1E1E2E"/>
+            <SolidColorBrush x:Key="SettingsCardBrush" Color="#313244"/>
             <SolidColorBrush x:Key="SurfaceBrush" Color="#313244"/>
             <SolidColorBrush x:Key="OverlayBrush" Color="#45475A"/>
             <SolidColorBrush x:Key="TextBrush" Color="#CDD6F4"/>
@@ -154,6 +156,8 @@
             <Color x:Key="FlexGradientMidColor">#DCE0E8</Color>
 
             <SolidColorBrush x:Key="BaseBrush" Color="#EFF1F5"/>
+            <SolidColorBrush x:Key="SettingsBackgroundBrush" Color="#F5F5F7"/>
+            <SolidColorBrush x:Key="SettingsCardBrush" Color="#FFFFFF"/>
             <SolidColorBrush x:Key="SurfaceBrush" Color="#E6E9EF"/>
             <SolidColorBrush x:Key="OverlayBrush" Color="#CCD0DA"/>
             <SolidColorBrush x:Key="TextBrush" Color="#303249"/>

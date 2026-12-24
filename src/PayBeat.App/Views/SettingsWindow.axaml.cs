@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Avalonia;
 using Avalonia.Controls;
 using PayBeat.App.Helpers;
 using Avalonia.Input;
@@ -69,7 +70,28 @@ public partial class SettingsWindow : Window
         {
             SizeToDevicePixels(NormalPreview);
             SizeToDevicePixels(MiniPreview);
+            if (ScreenHelper.GetCurrentScreen(this) is { } screen)
+            {
+                FitToWorkArea(screen.WorkingArea, DesktopScaling);
+            }
         };
+    }
+
+    /// <summary>
+    /// Shortens the window on a screen it does not fit, so the buttons stay reachable; the tabs scroll instead.
+    /// </summary>
+    /// <param name="workArea">Usable area of the screen showing the window.</param>
+    /// <param name="scaling">Ratio of screen coordinates to window units.</param>
+    internal void FitToWorkArea(PixelRect workArea, double scaling)
+    {
+        var maxHeight = workArea.Height / scaling;
+        if (Height <= maxHeight)
+        {
+            return;
+        }
+
+        Height = maxHeight;
+        Position = WindowPlacement.Center(new PixelSize((int)(Width * scaling), workArea.Height), workArea);
     }
 
     /// <summary>

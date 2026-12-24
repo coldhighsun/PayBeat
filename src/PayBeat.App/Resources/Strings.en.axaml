@@ -34,6 +34,7 @@
     <x:String x:Key="Settings.Section.Refresh">REFRESH</x:String>
     <x:String x:Key="Settings.Section.Reminders">REMINDERS</x:String>
     <x:String x:Key="Settings.Section.Widget">WIDGET</x:String>
+    <x:String x:Key="Settings.Section.MenuBar">MENU BAR</x:String>
     <x:String x:Key="Settings.Section.General">GENERAL</x:String>
     <x:String x:Key="Settings.DailySalary">Daily Salary</x:String>
     <x:String x:Key="Settings.WorkHours">Work Hours</x:String>
@@ -65,6 +66,7 @@
     <!-- System tab -->
     <x:String x:Key="Settings.Tab.System">System</x:String>
     <x:String x:Key="Settings.RunAtStartup">Run at Startup</x:String>
+    <x:String x:Key="Settings.ShowAmountInMenuBar">Show amount in menu bar</x:String>
     <x:String x:Key="Settings.Language">Language</x:String>
     <x:String x:Key="Settings.LanguageAuto">Auto</x:String>
     <x:String x:Key="Settings.Theme">Theme</x:String>

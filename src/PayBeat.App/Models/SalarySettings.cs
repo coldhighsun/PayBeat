@@ -44,6 +44,11 @@ public record SalarySettings
     public bool AutoHideAtEdge { get; init; } = true;
 
     /// <summary>
+    /// Whether the earnings are shown next to the menu bar icon (macOS only).
+    /// </summary>
+    public bool ShowAmountInMenuBar { get; init; } = true;
+
+    /// <summary>
     /// Timer tick interval in seconds for refreshing the earnings display.
     /// </summary>
     public int RefreshInterval { get; init; } = 1;

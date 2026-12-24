@@ -41,6 +41,11 @@ public partial class App : Application
     private IHotkeyService? _hotkeyService;
 
     /// <summary>
+    /// Shows the earnings next to the tray icon where the platform allows it.
+    /// </summary>
+    private readonly IMenuBarTitle _menuBarTitle = PlatformServices.CreateMenuBarTitle();
+
+    /// <summary>
     /// The widget's view model.
     /// </summary>
     private MainViewModel? _mainVm;
@@ -142,7 +147,7 @@ public partial class App : Application
             ShowMainWindow(settings);
         }
 
-        _trayIconService = new TrayIconService(_mainVm!, ActivateMainWindow);
+        _trayIconService = new TrayIconService(_mainVm!, ActivateMainWindow, _menuBarTitle);
         _toastService = new ToastService(_mainVm!, OpenToastUrl);
         StartUpdateService();
     }
@@ -312,7 +317,7 @@ public partial class App : Application
     private void CreateMainViewModelAndWindow(IClassicDesktopStyleApplicationLifetime desktop)
     {
         _hotkeyService = PlatformServices.CreateHotkeyService();
-        _windowService = new AppWindowService(_settingsService!, PlatformServices.CreateStartupService(), _hotkeyService, desktop);
+        _windowService = new AppWindowService(_settingsService!, PlatformServices.CreateStartupService(), _hotkeyService, _menuBarTitle, desktop);
 
         _mainVm = new MainViewModel(_settingsService!, _windowService);
         _mainVm.HotkeySettingsChanged += OnHotkeySettingsChanged;

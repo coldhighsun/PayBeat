@@ -163,6 +163,9 @@ public sealed class MainViewModelTests : IDisposable
         public bool IsHotkeySupported => true;
 
         /// <inheritdoc/>
+        public bool IsMenuBarTitleSupported => true;
+
+        /// <inheritdoc/>
         public void CloseSettings() => Calls.Add("close");
 
         /// <inheritdoc/>

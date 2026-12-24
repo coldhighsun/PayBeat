@@ -5,7 +5,7 @@
         Title="{DynamicResource Settings.WindowTitle}"
         Icon="avares://PayBeat/Resources/Icons/PayBeat.png"
         Width="400"
-        Height="680"
+        Height="712"
         WindowDecorations="None"
         CanResize="False"
         WindowStartupLocation="CenterScreen"
@@ -13,6 +13,10 @@
         Background="Transparent">
 
     <Window.Styles>
+        <!-- Field labels set their own color, so a disabled group is faded as a whole -->
+        <Style Selector="StackPanel.widgetOptions:disabled">
+            <Setter Property="Opacity" Value="0.7"/>
+        </Style>
         <!-- Hotkey box highlighted while it is capturing a key combination -->
         <Style Selector="TextBox.capturing">
             <Setter Property="Foreground" Value="{DynamicResource BlueBrush}"/>
@@ -25,7 +29,7 @@
 
     <Border x:Name="RootBorder"
             Focusable="True"
-            Background="{DynamicResource BaseBrush}"
+            Background="{DynamicResource SettingsBackgroundBrush}"
             CornerRadius="{DynamicResource RadiusLg}"
             BorderBrush="{DynamicResource OverlayBrush}"
             BorderThickness="1">
@@ -104,7 +108,7 @@
                                 <StackPanel>
                                 <Grid Classes="row" ColumnDefinitions="*,Auto">
                                     <TextBlock Grid.Column="0" Text="{DynamicResource Settings.WorkHours}" Classes="fieldLabel"/>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,8">
                                         <controls:TimePickerControl SelectedTime="{Binding WorkStart}" Label="{DynamicResource Automation.WorkStart}"/>
                                         <TextBlock Text="–" Foreground="{DynamicResource MutedBrush}" FontSize="13" VerticalAlignment="Center" Margin="6,0"/>
                                         <controls:TimePickerControl SelectedTime="{Binding WorkEnd}" Label="{DynamicResource Automation.WorkEnd}"/>
@@ -113,7 +117,7 @@
                                 <Border Classes="divider"/>
                                 <Grid Classes="row" ColumnDefinitions="*,Auto">
                                     <CheckBox Grid.Column="0" Content="{DynamicResource Settings.LunchBreakEnabled}" IsChecked="{Binding LunchBreakEnabled}" VerticalAlignment="Center"/>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" IsEnabled="{Binding LunchBreakEnabled}">
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,8" IsEnabled="{Binding LunchBreakEnabled}">
                                         <controls:TimePickerControl SelectedTime="{Binding LunchBreakStart}" Label="{DynamicResource Settings.LunchBreakStart}"/>
                                         <TextBlock Text="–" Foreground="{DynamicResource MutedBrush}" FontSize="13" VerticalAlignment="Center" Margin="6,0"/>
                                         <controls:TimePickerControl SelectedTime="{Binding LunchBreakEnd}" Label="{DynamicResource Settings.LunchBreakEnd}"/>
@@ -211,19 +215,22 @@
                                                  IsChecked="{Binding IsNoneMode}"/>
                                                             </WrapPanel>
                                 <Border Classes="divider"/>
-                                <Grid Classes="row" ColumnDefinitions="*,Auto">
-                                    <TextBlock Grid.Column="0" Text="{DynamicResource Settings.Opacity}" Classes="fieldLabel"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding OpacityFormatted}" Classes="readout"/>
-                                </Grid>
-                                <Slider Minimum="0.1" Maximum="1.0" Value="{Binding Opacity}" TickFrequency="0.05" IsSnapToTickEnabled="True" Margin="0,0,0,10"/>
-                                <Border Classes="divider"/>
-                                <Grid Classes="row" ColumnDefinitions="*">
-                                    <CheckBox Content="{DynamicResource Settings.AlwaysOnTop}" IsChecked="{Binding AlwaysOnTop}" VerticalAlignment="Center"/>
-                                </Grid>
-                                <Border Classes="divider"/>
-                                <Grid Classes="row" ColumnDefinitions="*">
-                                    <CheckBox Content="{DynamicResource Settings.AutoHideAtEdge}" IsChecked="{Binding AutoHideAtEdge}" VerticalAlignment="Center"/>
-                                </Grid>
+                                <!-- These only affect the widget, so they are off while none is shown -->
+                                <StackPanel Classes="widgetOptions" IsEnabled="{Binding !IsNoneMode}">
+                                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                                        <TextBlock Grid.Column="0" Text="{DynamicResource Settings.Opacity}" Classes="fieldLabel"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding OpacityFormatted}" Classes="readout"/>
+                                    </Grid>
+                                    <Slider Minimum="0.1" Maximum="1.0" Value="{Binding Opacity}" TickFrequency="0.05" IsSnapToTickEnabled="True" Margin="0,0,0,10"/>
+                                    <Border Classes="divider"/>
+                                    <Grid Classes="row" ColumnDefinitions="*">
+                                        <CheckBox Content="{DynamicResource Settings.AlwaysOnTop}" IsChecked="{Binding AlwaysOnTop}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <Border Classes="divider"/>
+                                    <Grid Classes="row" ColumnDefinitions="*">
+                                        <CheckBox Content="{DynamicResource Settings.AutoHideAtEdge}" IsChecked="{Binding AutoHideAtEdge}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </StackPanel>
                                 <Border Classes="divider"/>
                                 <Grid Classes="row" ColumnDefinitions="*,Auto">
                                     <TextBlock Grid.Column="0" Text="{DynamicResource Settings.Theme}" Classes="fieldLabel"/>
@@ -241,6 +248,14 @@
                                 </Grid>
                                 </StackPanel>
                             </Border>
+                            <StackPanel IsVisible="{Binding IsMenuBarTitleSupported}">
+                                <TextBlock Text="{DynamicResource Settings.Section.MenuBar}" Classes="sectionHeader"/>
+                                <Border Classes="group">
+                                    <Grid Classes="row" ColumnDefinitions="*">
+                                        <CheckBox Content="{DynamicResource Settings.ShowAmountInMenuBar}" IsChecked="{Binding ShowAmountInMenuBar}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>

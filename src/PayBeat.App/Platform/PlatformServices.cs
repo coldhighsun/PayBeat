@@ -21,6 +21,13 @@ public static class PlatformServices
         OperatingSystem.IsWindows() ? new WindowsStartupService() : new NullStartupService();
 
     /// <summary>
+    /// Creates the service that shows text next to the tray icon.
+    /// </summary>
+    /// <returns>A working service on macOS, otherwise a no-op one.</returns>
+    public static IMenuBarTitle CreateMenuBarTitle() =>
+        OperatingSystem.IsMacOS() ? new MacMenuBarTitle() : new NullMenuBarTitle();
+
+    /// <summary>
     /// Creates the topmost z-order enforcer for the current platform.
     /// </summary>
     /// <returns>A working enforcer on Windows, otherwise a no-op one.</returns>

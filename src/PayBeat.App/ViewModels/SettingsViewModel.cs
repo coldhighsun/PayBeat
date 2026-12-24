@@ -49,6 +49,7 @@ public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
     private readonly SettingsService _service;
     private bool _alwaysOnTop;
     private bool _autoHideAtEdge;
+    private bool _showAmountInMenuBar;
     private string _currencyText;
     private string _dailySalaryText;
     private DisplayMode _displayMode;
@@ -96,6 +97,7 @@ public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
         _displayMode = s.DisplayMode;
         _alwaysOnTop = s.AlwaysOnTop;
         _autoHideAtEdge = s.AutoHideAtEdge;
+        _showAmountInMenuBar = s.ShowAmountInMenuBar;
         _opacity = s.Opacity;
         _refreshInterval = s.RefreshInterval;
         _language = s.Language;
@@ -144,6 +146,11 @@ public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
     public bool IsHotkeySupported => _windowService.IsHotkeySupported;
 
     /// <summary>
+    /// Whether the platform can show the earnings next to the menu bar icon; hides that option otherwise.
+    /// </summary>
+    public bool IsMenuBarTitleSupported => _windowService.IsMenuBarTitleSupported;
+
+    /// <summary>
     /// Whether any per-field validation error is currently present.
     /// </summary>
     public bool HasErrors => ValidateDailySalary() is not null
@@ -165,6 +172,13 @@ public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
     {
         get => _autoHideAtEdge;
         set => SetField(ref _autoHideAtEdge, value);
+    }
+
+    /// <summary>Binds to the menu bar amount checkbox in the settings window.</summary>
+    public bool ShowAmountInMenuBar
+    {
+        get => _showAmountInMenuBar;
+        set => SetField(ref _showAmountInMenuBar, value);
     }
 
     /// <summary>Binds to the Always on Top checkbox in the settings window.</summary>
@@ -532,6 +546,7 @@ public class SettingsViewModel : ViewModelBase, INotifyDataErrorInfo
             DisplayMode = DisplayMode,
             AlwaysOnTop = AlwaysOnTop,
             AutoHideAtEdge = AutoHideAtEdge,
+            ShowAmountInMenuBar = ShowAmountInMenuBar,
             Opacity = Opacity,
             RefreshInterval = RefreshInterval,
             Language = Language,
